@@ -5,11 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tech Excuse Generator — Late to the meeting? We've got you.</title>
   <meta name="description" content="Generate a bulletproof corporate tech excuse for being late to (or skipping) your next meeting." />
+  <link rel="canonical" href="https://techexcuse.com/" />
+  <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0f0b" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tech Excuse Generator" />
+  <meta property="og:url" content="https://techexcuse.com/" />
+  <meta property="og:title" content="Late again? Blame the tech." />
+  <meta property="og:description" content="Generate a bulletproof corporate tech excuse for being late to (or skipping) your next meeting." />
+  <meta property="og:image" content="https://techexcuse.com/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tech Excuse Generator: Late again? Blame the tech." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Late again? Blame the tech." />
+  <meta name="twitter:description" content="Generate a bulletproof corporate tech excuse for being late to (or skipping) your next meeting." />
+  <meta name="twitter:image" content="https://techexcuse.com/og.png" />
+  <meta name="twitter:image:alt" content="Tech Excuse Generator: Late again? Blame the tech." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23171614'/><text x='4' y='24' font-size='22' font-family='monospace'>💀</text></svg>" />
   <!-- Restore saved theme before CSS paints to avoid flash -->
   <script>(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);})();</script>
-  <!-- Fonts -->
-  <link href="https://api.fontshare.com/v2/css?f[]=jet-brains-mono@400,700&f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" />
+  <!-- Fonts: one request each, Fontshare drops the second family when these two are combined -->
+  <link href="https://api.fontshare.com/v2/css?f[]=jet-brains-mono@400,700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -18,7 +37,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="logo" aria-label="Tech Excuse Generator">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
           <rect width="36" height="36" rx="6" fill="var(--color-primary)"/>
           <rect x="6" y="10" width="24" height="16" rx="2" stroke="var(--color-bg)" stroke-width="2" fill="none"/>
           <path d="M6 14h24" stroke="var(--color-bg)" stroke-width="1.5"/>
@@ -44,55 +63,39 @@
 
   <main>
 
-    <!-- Hero Section -->
     <section class="hero">
       <div class="hero-inner">
-        <div class="badge">
-          <span class="badge-dot"></span>
-          <span>Corporate Survival Tool</span>
-        </div>
-        <h1 class="hero-title">
-          Late again?<br />
-          <span class="hero-accent">Blame the tech.</span>
-        </h1>
-        <p class="hero-subtitle">
-          Generate a bulletproof corporate-grade excuse for joining late, dropping off early, or just not showing up at all. Enterprise-tested. IT-approved.
-        </p>
-
-        <!-- Category Filter -->
-        <div class="category-filter" role="group" aria-label="Filter by category">
-          <button class="cat-btn active" data-cat="all">All Excuses</button>
-          <button class="cat-btn" data-cat="connectivity">Connectivity</button>
-          <button class="cat-btn" data-cat="app">Apps</button>
-          <button class="cat-btn" data-cat="device">Device</button>
-          <button class="cat-btn" data-cat="security">Security</button>
-          <button class="cat-btn" data-cat="infra">Infra / VPN</button>
+        <div class="hero-head">
+          <h1 class="hero-title">Late again? <span class="hero-accent">Blame the tech.</span></h1>
+          <p class="hero-subtitle">Enterprise-tested. IT-approved.</p>
         </div>
 
-        <!-- Main CTA -->
-        <div class="cta-zone">
-          <button class="btn-generate" id="generateBtn" aria-live="polite">
-            <svg class="btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-            Generate Excuse
-          </button>
-          <button class="btn-secondary" id="randomCatBtn" title="Random from any category">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            Surprise Me
-          </button>
-        </div>
-
-        <!-- Excuse Card -->
-        <div class="excuse-card" id="excuseCard" aria-live="polite" aria-atomic="true">
+        <!-- Excuse Card (the live region: new excuses are announced from here) -->
+        <div class="excuse-card" id="excuseCard" aria-live="polite">
           <div class="excuse-card-inner" id="excuseInner">
             <div class="excuse-placeholder">
-              <span class="terminal-cursor">_</span>
-              <span class="placeholder-text">Your excuse will appear here</span>
+              <span class="terminal-cursor" aria-hidden="true">_</span>
+              <span>Your excuse will appear here</span>
             </div>
           </div>
-          <div class="excuse-actions" id="excuseActions" style="display:none;">
+
+          <!-- Credibility meter -->
+          <div class="severity-zone" id="severityZone">
+            <div class="severity-label">Excuse Credibility</div>
+            <div class="severity-bar" aria-hidden="true">
+              <div class="severity-fill" id="severityFill"></div>
+            </div>
+            <div class="severity-text" id="severityText"></div>
+          </div>
+
+          <div class="excuse-actions" id="excuseActions">
             <button class="action-btn" id="copyBtn" title="Copy to clipboard">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               Copy
+            </button>
+            <button class="action-btn" id="shareBtn" title="Share a link to this excuse">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              Share
             </button>
             <button class="action-btn" id="shareSlackBtn" title="Copy formatted for Slack">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
@@ -109,15 +112,29 @@
           </div>
         </div>
 
-        <!-- Severity Indicator -->
-        <div class="severity-zone" id="severityZone" style="display:none;">
-          <div class="severity-label">Excuse Credibility</div>
-          <div class="severity-bar">
-            <div class="severity-fill" id="severityFill"></div>
-          </div>
-          <div class="severity-text" id="severityText"></div>
+        <!-- Main CTA -->
+        <div class="cta-zone">
+          <button class="btn-generate" id="generateBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Generate Excuse
+          </button>
+          <button class="btn-secondary" id="randomCatBtn" title="Random from any category">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Surprise Me
+          </button>
+          <span class="key-hint">or press <kbd>Space</kbd></span>
         </div>
 
+        <!-- Category Filter -->
+        <div class="category-filter" role="group" aria-label="Filter by category">
+          <button class="cat-btn active" data-cat="all">All</button>
+          <button class="cat-btn" data-cat="ai">AI</button>
+          <button class="cat-btn" data-cat="connectivity">Connectivity</button>
+          <button class="cat-btn" data-cat="app">Apps</button>
+          <button class="cat-btn" data-cat="device">Device</button>
+          <button class="cat-btn" data-cat="security">Security</button>
+          <button class="cat-btn" data-cat="infra">Infra / VPN</button>
+        </div>
       </div>
     </section>
 
@@ -125,7 +142,7 @@
     <div class="history-panel" id="historyPanel" aria-hidden="true">
       <div class="history-header">
         <h2 class="history-title">Excuse History</h2>
-        <button class="btn-ghost" id="historyClose">
+        <button class="btn-ghost" id="historyClose" aria-label="Close history">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -135,82 +152,6 @@
       <button class="btn-clear-history" id="clearHistory">Clear History</button>
     </div>
     <div class="history-overlay" id="historyOverlay"></div>
-
-    <!-- Stats Section -->
-    <section class="stats-section">
-      <div class="stats-inner">
-        <div class="stat-item">
-          <span class="stat-number" id="statTotal">0</span>
-          <span class="stat-label">Excuses Generated</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-number" id="statUnique">50</span>
-          <span class="stat-label">Unique Excuses</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-number">5</span>
-          <span class="stat-label">Categories</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-number">∞</span>
-          <span class="stat-label">Jobs Saved</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Categories Showcase -->
-    <section class="showcase-section">
-      <div class="showcase-inner">
-        <h2 class="section-title">Categories</h2>
-        <div class="showcase-grid">
-          <div class="showcase-card">
-            <div class="showcase-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.05 12A11 11 0 0 1 23 12"/><path d="M4.22 19.78a13.5 13.5 0 0 1 15.56 0"/><path d="M7.5 21.75A15.87 15.87 0 0 1 12 21a15.87 15.87 0 0 1 4.5.75"/><circle cx="12" cy="12" r="1"/></svg>
-            </div>
-            <h3>Connectivity</h3>
-            <p>VPN drops, ISP outages, router reboots, and mysterious packet loss that only strikes during presentations.</p>
-          </div>
-          <div class="showcase-card">
-            <div class="showcase-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <h3>Apps &amp; Software</h3>
-            <p>Teams crashes, Citrix freezes, Outlook hangs — the classics that every IT department knows by name.</p>
-          </div>
-          <div class="showcase-card">
-            <div class="showcase-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </div>
-            <h3>Device</h3>
-            <p>Blue screens, forced Windows updates, webcam drivers, and microphones that refuse to cooperate.</p>
-          </div>
-          <div class="showcase-card">
-            <div class="showcase-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Security</h3>
-            <p>Antivirus quarantine, MFA token failures, endpoint compliance blocks — and other IT-enforced crises.</p>
-          </div>
-          <div class="showcase-card">
-            <div class="showcase-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            </div>
-            <h3>Infra / VPN</h3>
-            <p>Proxy misconfiguration, DNS resolution failures, corporate firewall whims, and datacenter mysteries.</p>
-          </div>
-          <div class="showcase-card showcase-card-cta" id="showcaseCta">
-            <div class="showcase-icon showcase-icon-accent">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="13 2 13 9 20 9"/><path d="M20 20H4V4h9l7 7v9z"/></svg>
-            </div>
-            <h3><span id="excuseCount">60</span> Excuses Ready</h3>
-            <p>All enterprise-tested. None IT-patched. Used responsibly by professionals in 12 time zones.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Disclaimer -->
     <section class="disclaimer-section">
@@ -226,7 +167,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p>Made with 🫠 and genuine enterprise trauma &mdash; <span class="footer-hint">because the meeting could've been an email.</span></p>
-      <p class="footer-meta">Database last updated: <time datetime="2026-05-19">May 19, 2026</time></p>
+      <p><span id="excuseCount">81</span> excuses. Database last updated: <time datetime="2026-12-25">December 25, 2026</time></p>
     </div>
   </footer>
 
