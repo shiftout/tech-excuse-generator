@@ -1,6 +1,6 @@
 // ============================================================
 //  Tech Excuse Generator — Excuse Database
-//  Categories: connectivity | app | device | security | infra | ai
+//  Categories: connectivity | app | device | security | infra | ai | pwned
 //  Each excuse has: id, text, category, credibility (0-100), tags
 //  id: unique kebab-case [a-z0-9-], used as the public permalink
 //      (techexcuse.com/#id), so never change one once it is live
@@ -584,6 +584,127 @@ const EXCUSES = [
     category: "ai",
     credibility: 39,
     tags: ["mythos", "daybreak", "red team", "blue team"],
+  },
+
+  // ── PWNED (breaches, hacked shops, compromised fridges) ───
+  {
+    id: "artex-ceiling",
+    text: "I asked for ARTEX to be removed from the building. Facilities are now scraping the ceiling, and the network is still compromised.",
+    category: "pwned",
+    credibility: 88,
+    tags: ["artex", "facilities"],
+  },
+  {
+    id: "bakery-ransomware",
+    text: "The bakery has ransomware. They have bread, but no way of proving it. I'm still in the queue.",
+    category: "pwned",
+    credibility: 84,
+    tags: ["ransomware", "bakery"],
+  },
+  {
+    id: "helpdesk-reset-impostor",
+    text: "The helpdesk reset my password for someone who sounded like me. They've been to two of my meetings and people prefer them.",
+    category: "pwned",
+    credibility: 73,
+    tags: ["helpdesk", "social engineering"],
+  },
+  {
+    id: "artex-nine-minutes",
+    text: "ARTEX got access to all our systems in nine minutes. I've been here three weeks and I'm still waiting for mine.",
+    category: "pwned",
+    credibility: 79,
+    tags: ["artex", "onboarding"],
+  },
+  {
+    id: "fridge-had-admin",
+    text: "The office fridge has been cut off from the network. It had more access than I do, so I'm applying for its old account.",
+    category: "pwned",
+    credibility: 76,
+    tags: ["iot", "fridge", "access"],
+  },
+  {
+    id: "fridge-fifty-degrees",
+    text: "Somebody remotely set the office fridge to 50 degrees. Security is calling it an incident. Catering is calling it lunch.",
+    category: "pwned",
+    credibility: 81,
+    tags: ["fridge", "iot"],
+  },
+  {
+    id: "corner-shop-password",
+    text: "The corner shop was breached and my work password was in the dump. I'd rather not discuss why the corner shop had it.",
+    category: "pwned",
+    credibility: 69,
+    tags: ["passwords", "breach"],
+  },
+  {
+    id: "breach-emails-alphabetical",
+    text: "My supermarket, my gym and my dentist all emailed to say they take my security seriously. I'm changing passwords alphabetically and I'm on B.",
+    category: "pwned",
+    credibility: 91,
+    tags: ["breach", "passwords"],
+  },
+  {
+    id: "loyalty-card-cheese",
+    text: "The supermarket's loyalty card data leaked. HR would like to discuss how much cheese I bought while off sick.",
+    category: "pwned",
+    credibility: 62,
+    tags: ["data leak", "loyalty card"],
+  },
+  {
+    id: "self-checkout-pwned",
+    text: "The self-checkout was hacked while I was using it. It reported an unexpected item in the bagging area and, for once, it was right.",
+    category: "pwned",
+    credibility: 66,
+    tags: ["retail", "self-checkout"],
+  },
+  {
+    id: "artex-best-documentation",
+    text: "ARTEX left behind a summary of our whole network. It's the best documentation we've ever had, so I'm reading that first.",
+    category: "pwned",
+    credibility: 74,
+    tags: ["artex", "documentation"],
+  },
+  {
+    id: "guarding-the-milk",
+    text: "After the supermarket attacks, our fridge failed its security assessment. Someone has to sit with the milk, and it's my turn.",
+    category: "pwned",
+    credibility: 58,
+    tags: ["fridge", "compliance"],
+  },
+  {
+    id: "cash-only-atm",
+    text: "The shop's systems are down, so it's cash only. I'm looking for an ATM, and then for someone who remembers how to give change.",
+    category: "pwned",
+    credibility: 90,
+    tags: ["retail", "outage"],
+  },
+  {
+    id: "smart-thermostat-entry",
+    text: "The attackers got in through the smart thermostat. IT has taken it away as evidence, and I can't type in these gloves.",
+    category: "pwned",
+    credibility: 80,
+    tags: ["iot", "thermostat"],
+  },
+  {
+    id: "artex-hacked-back",
+    text: "ARTEX hacked us, then we hacked ARTEX. Legal has asked everybody to stop touching things until Monday.",
+    category: "pwned",
+    credibility: 44,
+    tags: ["artex", "legal"],
+  },
+  {
+    id: "ninth-credit-monitoring",
+    text: "I've just been given my ninth free year of credit monitoring. They run at the same time, so I have a lot to monitor today.",
+    category: "pwned",
+    credibility: 87,
+    tags: ["breach", "credit monitoring"],
+  },
+  {
+    id: "card-reader-paper-form",
+    text: "Every card reader in town is down. I bought one sandwich and I'm on page two of the paper form.",
+    category: "pwned",
+    credibility: 85,
+    tags: ["retail", "payments"],
   },
 ];
 

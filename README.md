@@ -12,7 +12,7 @@ A small browser-based tool for generating corporate tech excuses on demand. Host
 ## Usage
 
 1. Open `index.html` in your browser.
-2. Click `Generate Excuse` or press `Space`, or pick a category: AI, Connectivity, Apps, Device, Security or Infra / VPN.
+2. Click `Generate Excuse` or press `Space`, or pick a category: AI, Pwned, Connectivity, Apps, Device, Security or Infra / VPN.
 3. Copy or share the generated excuse. Every excuse has its own permalink: `https://techexcuse.com/#<id>`.
 
 ## Adding an excuse
@@ -31,7 +31,7 @@ Add an object to the array in `excuses.js`:
 
 - `id`: unique, kebab-case. It is the permalink, so don't change it once it's live.
 - `text`: the excuse. Up to about 155 characters fits the card best.
-- `category`: `ai`, `connectivity`, `app`, `device`, `security` or `infra`.
+- `category`: `ai`, `pwned`, `connectivity`, `app`, `device`, `security` or `infra`.
 - `credibility`: 0 to 100, sets the credibility meter.
 - `tags`: a few short keywords, shown as hashtags.
 

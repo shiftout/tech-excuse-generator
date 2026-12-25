@@ -75,6 +75,7 @@
       security: "Security",
       infra: "Infra / VPN",
       ai: "AI",
+      pwned: "Pwned",
     };
     return labels[cat] || cat;
   }

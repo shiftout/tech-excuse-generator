@@ -121,6 +121,8 @@ html {
 }
 body {
   min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-body);
   font-size: var(--text-base);
   color: var(--color-text);
@@ -180,8 +182,11 @@ a, button, input, select { transition: color var(--transition-interactive), back
 .btn-ghost:focus-visible { outline-offset: -2px; } /* sits at the viewport edge on mobile */
 .btn-ghost:hover { background: var(--color-surface-offset); color: var(--color-text); }
 
+/* Footer sits at the bottom of the window when there is room to spare */
+main { flex: 1; display: flex; flex-direction: column; }
+
 /* ── Hero ─────────────────────────────────────────────────── */
-.hero { padding: var(--space-4) var(--space-6) var(--space-8); }
+.hero { flex: 1; padding: var(--space-4) var(--space-6) var(--space-8); }
 .hero-inner {
   max-width: var(--content-narrow);
   margin: 0 auto;
@@ -531,6 +536,31 @@ button svg { flex-shrink: 0; }
   .category-filter { gap: var(--space-2); }
   .cat-btn { flex: 1 1 auto; padding-inline: var(--space-3); }
   .disclaimer-section, .site-footer { padding-inline: var(--space-4); }
+}
+
+/* Laptop and up: excuse left, controls right, whole page in one screen */
+@media (min-width: 900px) {
+  :root {
+    --content-narrow: 1040px;
+    --text-excuse: 1.25rem;
+    --text-title: 1.625rem;
+  }
+  .hero { padding-block: var(--space-4); }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 272px;
+    grid-template-rows: auto auto 1fr;
+    gap: var(--space-3) var(--space-5);
+  }
+  .hero-head { grid-column: 1 / -1; }
+  .excuse-card { grid-row: 2 / 4; padding: var(--space-4) var(--space-5); gap: var(--space-3); }
+  .excuse-actions { padding-top: var(--space-3); }
+  .cta-zone { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+  .key-hint { margin: 0; text-align: center; }
+  .category-filter { align-content: flex-start; }
+  .cat-btn { flex: 1 1 auto; padding-inline: var(--space-3); }
+  .disclaimer-section, .site-footer { padding-block: var(--space-2); font-size: 0.75rem; line-height: 1.5; }
+  .footer-inner { display: flex; justify-content: space-between; gap: var(--space-4); }
 }
 
 @media (prefers-reduced-motion: reduce) {
