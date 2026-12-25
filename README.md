@@ -35,6 +35,8 @@ Add an object to the array in `excuses.js`:
 - `credibility`: 0 to 100, sets the credibility meter.
 - `tags`: a few short keywords, shown as hashtags.
 
+Then run `node build-pages.mjs` (no dependencies) and commit the result. It rebuilds the plain-HTML category pages, `/excuses/` and `sitemap.xml`, which let search engines read the jokes without JavaScript. Update the date in the `index.html` footer first, since the pages reuse it.
+
 ## Notes
 
 - The app uses a static excuse list in `excuses.js`.
